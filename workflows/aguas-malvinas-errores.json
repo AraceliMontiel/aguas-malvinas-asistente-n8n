@@ -1,0 +1,69 @@
+{
+  "name": "Aguas Malvinas - Errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3ae4b36a-a495-44f2-a8d5-fd749cc57ab3",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "sendTo": "aracelimontiel9@gmail.com",
+        "subject": "Aguas Malvinas: falló el asistente",
+        "emailType": "text",
+        "message": "=El asistente de Aguas Malvinas tuvo un error.  Workflow: {{ $json.workflow.name }} Último nodo ejecutado: {{ $json.execution.lastNodeExecuted }} Error: {{ $json.execution.error.message }} Fecha: {{ $now.toFormat('yyyy-MM-dd HH:mm') }} Ver la ejecución: {{ $json.execution.url }}  Posibles causas: se agotó la cuota del modelo de Gemini o falló la conexión con la Vector Store de Supabase.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d119dd8d-9f1e-4ca0-bb0f-9a554c2f5ef6",
+      "name": "Avisar error por mail",
+      "webhookId": "9d33dda3-3f4b-4957-9950-f5159a1d118f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "skO2GLUBBMEnxSGe",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Avisar error por mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fe367f3f-2d57-4e89-a0c3-1f253e0ba1ed",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f5eec02957a98c10553b645c275b19003e9ba894e8a0e6bb263291b09a41b854"
+  },
+  "nodeGroups": [],
+  "id": "n6usDR8erwoLu5eC",
+  "tags": []
+}
